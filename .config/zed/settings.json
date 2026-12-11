@@ -1,15 +1,181 @@
 {
- "disable_ai": true,
- "language_models": {
+	"cli_default_open_behavior": "existing_window",
+ "markdown_preview": {
+		"open_markdown_files_in_preview": true,
+	},
+	"show_edit_predictions": false,
+	"format_on_save": "on",
+	"tabs": {
+		"file_icons": false,
+	},
+	"cursor_animation": {
+		"enabled": true,
+	},
+	"git": {
+		"inline_blame": {
+			"location": "status_bar",
+		},
+	},
+	"agent_servers": {
+		"claude-acp": {
+			"default_config_options": {
+				"model": "sonnet",
+				"effort": "high",
+				"mode": "auto",
+			},
+			"type": "registry",
+		},
+		"antigravity-acp": {
+			"default_config_options": {
+				"mode": "yolo",
+				"model": "gemini-pro-agent",
+			},
+			"type": "registry",
+		},
+		"opencode": {
+			"default_config_options": {
+				"effort": "high",
+				"mode": "build",
+				"model": "opencode/deepseek-v4.1-flash-free",
+			},
+			"type": "registry",
+		},
+	},
+	"on_last_window_closed": "quit_app",
+	"disable_ai": false,
+	"language_models": {
+		"opencode": {
+			"show_zen_models": true,
+			"show_go_models": false,
+		},
 		"openai_compatible": {
+			"opencode-proxy": {
+				"api_url": "http://localhost:6446/v1",
+				"available_models": [
+					{
+						"name": "stealth/union-alpha",
+						"max_tokens": 200000,
+						"max_output_tokens": 32000,
+						"max_completion_tokens": 200000,
+						"capabilities": {
+							"tools": true,
+							"images": false,
+							"parallel_tool_calls": false,
+							"prompt_cache_key": false,
+							"chat_completions": true,
+							"interleaved_reasoning": false,
+							"max_tokens_parameter": false,
+						},
+					},
+					{
+						"name": "muse-spark-1.3-contributor-free",
+						"max_tokens": 200000,
+						"max_output_tokens": 32000,
+						"max_completion_tokens": 200000,
+						"capabilities": {
+							"tools": true,
+							"images": false,
+							"parallel_tool_calls": false,
+							"prompt_cache_key": false,
+							"chat_completions": true,
+							"interleaved_reasoning": false,
+							"max_tokens_parameter": false,
+						},
+					},
+					{
+						"name": "mimo-v2.5-free",
+						"max_tokens": 200000,
+						"max_output_tokens": 32000,
+						"max_completion_tokens": 200000,
+						"capabilities": {
+							"tools": true,
+							"images": false,
+							"parallel_tool_calls": false,
+							"prompt_cache_key": false,
+							"chat_completions": true,
+							"interleaved_reasoning": false,
+							"max_tokens_parameter": false,
+						},
+					},
+					{
+						"name": "big-pickle",
+						"max_tokens": 200000,
+						"max_output_tokens": 32000,
+						"max_completion_tokens": 200000,
+						"capabilities": {
+							"tools": true,
+							"images": false,
+							"parallel_tool_calls": false,
+							"prompt_cache_key": false,
+							"chat_completions": true,
+							"interleaved_reasoning": false,
+							"max_tokens_parameter": false,
+						},
+					},
+				],
+			},
+			"Groq": {
+				"api_url": "https://api.groq.com/openai/v1",
+				"available_models": [
+					{
+						"name": "qwen/qwen3.6-27b",
+						"max_tokens": 131072,
+						"max_output_tokens": 8192,
+						"max_completion_tokens": 8192,
+						"reasoning_effort": "none",
+						"capabilities": {
+							"tools": true,
+							"images": true,
+							"parallel_tool_calls": false,
+							"prompt_cache_key": false,
+							"chat_completions": true,
+							"interleaved_reasoning": false,
+							"max_tokens_parameter": false,
+						},
+					},
+				],
+			},
+			"OpenRouter-Custom": {
+				"api_url": "https://openrouter.ai/api/v1",
+				"available_models": [
+					{
+						"name": "z-ai/glm-5.3-flash",
+						"max_tokens": 200000,
+						"capabilities": {
+							"tools": true,
+							"images": false,
+							"parallel_tool_calls": true,
+							"prompt_cache_key": true,
+							"chat_completions": true,
+							"interleaved_reasoning": false,
+							"max_tokens_parameter": false,
+						},
+					},
+					{
+						"name": "deepseek/deepseek-v4-flash",
+						"max_tokens": 200000,
+						"max_output_tokens": 28000,
+						"max_completion_tokens": 32000,
+						"capabilities": {
+							"tools": true,
+							"images": false,
+							"parallel_tool_calls": true,
+							"prompt_cache_key": true,
+							"chat_completions": true,
+							"interleaved_reasoning": false,
+							"max_tokens_parameter": false,
+						},
+					},
+				],
+			},
 			"code-open": {
 				"api_url": "https://opencode.ai/zen/v1",
 				"available_models": [
 					{
 						"name": "deepseek-v4-flash-free",
-						"max_tokens": 1048576,
-						"max_output_tokens": 384000,
-						"max_completion_tokens": 384000,
+						"max_tokens": 200000,
+						"max_output_tokens": 131072,
+						"max_completion_tokens": 131072,
 						"reasoning_effort": "high",
 						"capabilities": {
 							"tools": true,
@@ -18,92 +184,102 @@
 							"prompt_cache_key": true,
 							"chat_completions": true,
 							"interleaved_reasoning": false,
-							"max_tokens_parameter": false
-						}
-					}
-				]
-			}
-		}
-	},
-	"experimental.theme_overrides": {
-		"editor.document_highlight.read_background": "#ff00ea3c"
+							"max_tokens_parameter": true,
+						},
+					},
+				],
+			},
+		},
 	},
 	"colorize_brackets": true,
-	"diff_view_style": "split",
-	"fast_scroll_sensitivity": 1.0,
-	"scroll_sensitivity": 4.0,
+	"diff_view_style": "unified",
+
 	"outline_panel": {
-		"dock": "left"
+		"dock": "left",
 	},
 	"collaboration_panel": {
-		"dock": "left"
+		"dock": "left",
 	},
-	"agent_servers": {},
 	"edit_predictions": {
-		"open_ai_compatible_api": {
-			"model": "deepseek-v4-flash-free",
-			"api_url": "https://opencode.ai/zen/v1"
-		},
-		"codestral": {
-			"api_url": "https://codestral.mistral.ai"
-		},
 		"provider": "zed",
-		"mode": "eager"
-	},
-	"code_actions_on_format": {
-		"source.organizeImports.biome": true,
-		"source.fixAll.biome": true
+		"mode": "eager",
 	},
 	"show_completions_on_input": true,
 	"language_servers": ["!eslint", "..."],
-	"languages": {
-		"TSX": {
-			"format_on_save": "on",
-			"formatter": "prettier"
-		},
-		"TypeScript": {
-			"format_on_save": "on",
-			"formatter": "prettier"
-		},
-		"JSON": {
-			"format_on_save": "on",
-			"formatter": "language_server"
-		},
-		"JavaScript": {
-			// "formatter": "language_server",
-		},
-		"HTML": {
-			"formatter": "language_server",
-			"format_on_save": "on"
-		}
-	},
 	"git_panel": {
 		"dock": "left",
-		"tree_view": true
+		"tree_view": false,
+	},
+	"languages": {
+		"SQL": {
+			"formatter": {
+				"external": {
+					"command": "pg_format",
+					"arguments": ["-"], // options in ~/.pg_format
+				},
+			},
+		},
+		"JSON": {
+			"formatter": {
+				"language_server": {
+					"name": "oxfmt",
+				},
+			},
+		},
+		"TypeScript": {
+			"language_servers": ["vtsls", "!typescript-language-server", "..."],
+			"prettier": { "allowed": false },
+		},
+		"TSX": {
+			"language_servers": ["vtsls", "!typescript-language-server", "..."],
+			"prettier": { "allowed": false },
+		},
+		"JavaScript": {
+			"language_servers": ["vtsls", "!typescript-language-server", "..."],
+			"prettier": { "allowed": false },
+		},
 	},
 	"lsp": {
+		"vtsls": {
+			"settings": {
+				"typescript": {
+					"updateImportsOnFileMove": {
+						"enabled": "always",
+					},
+				},
+				"javascript": {
+					"updateImportsOnFileMove": {
+						"enabled": "always",
+					},
+				},
+			},
+			"enable_lsp_tasks": true,
+		},
 		"prisma-language-server": {
 			"settings": {
 				"prisma": {
-					"pinToPrisma6": true
-				}
-			}
+					"pinToPrisma6": true,
+				},
+			},
 		},
 		"gopls": {
+			"binary": {
+				"path": "/Users/avisek/go/bin/gopls",
+			},
 			"initialization_options": {
 				"gofumpt": true,
 				"completeUnimported": true,
 				"analyses": {
 					"unusedparams": true,
 					"useany": true,
-					"simplifyrange": true
+					"simplifyrange": true,
 				},
 				"codelenses": {
 					"generate": true,
 					"test": true,
-					"tidy": true
-				}
-			}
+					"tidy": true,
+				},
+			},
 		},
 		"golangci-lint": {
 			"initialization_options": {
@@ -113,80 +289,85 @@
 					"--output.json.path",
 					"stdout",
 					"--show-stats=false",
-					"--output.text.path="
-				]
-			}
-		}
+					"--output.text.path=",
+				],
+			},
+		},
 	},
 	"when_closing_with_no_tabs": "close_window",
 	"remove_trailing_whitespace_on_save": false,
 	"ensure_final_newline_on_save": false,
 	"project_panel": {
 		"dock": "left",
-		"entry_spacing": "standard"
+		"entry_spacing": "standard",
 	},
-	"tabs": { "file_icons": true },
 	"current_line_highlight": "none",
 	"terminal": {
 		"dock": "bottom",
-		"font_family": "JetBrainsMonoNL Nerd Font",
-		"font_weight": 500.0
+		"font_family": "Iosevka Nerd Font Mono",
+		"font_weight": 500.0,
 	},
-	"ui_font_family": "Iosevka Nerd Font Mono",
-	"ui_font_weight": 600.0,
+	"ui_font_family": ".SystemUIFont",
+	"ui_font_weight": 400.0,
 	"icon_theme": {
 		"mode": "light",
 		"light": "Material Icon Theme",
-		"dark": "Material Icon Theme"
+		"dark": "Material Icon Theme",
 	},
 	"agent_buffer_font_size": 14.0,
 	"agent_ui_font_size": 17.0,
 	"expand_excerpt_lines": 16,
 	"agent": {
-		"sidebar_side": "left",
+		"threads_sidebar": {
+			"position": "left",
+		},
+		"play_sound_when_agent_done": "always",
+		"sandbox_permissions": {
+			"allow_fs_write_all": true,
+			"allow_all_hosts": true,
+			"network_hosts": [
+				"raw.githubusercontent.com",
+				"github.com",
+				"www.calhoun.io",
+				"pkg.go.dev",
+				"proxy.golang.org",
+				"sum.golang.org",
+				"modernc.org",
+			],
+		},
 		"dock": "right",
 		"tool_permissions": {
-			"default": "allow"
+			"default": "allow",
 		},
 		"default_profile": "write",
 		"default_model": {
-			"effort": "high",
+			"effort": "medium",
 			"enable_thinking": true,
-			"provider": "code-open",
-			"model": "deepseek-v4-flash-free"
+			"provider": "zed.dev",
+			"model": "gpt-6.1-sol",
 		},
-		"model_parameters": []
+		"model_parameters": [],
 	},
 	"hard_tabs": true,
-	"buffer_font_family": "Iosevka Nerd Font Mono",
-	"buffer_font_weight": 500.0,
-	"buffer_line_height": { "custom": 1.4 },
+	"buffer_font_family": "JetBrainsMono Nerd Font",
+	"buffer_font_weight": 600.0,
+	"buffer_line_height": { "custom": 1.5 },
 	"vim_mode": true,
 	"relative_line_numbers": "enabled",
-	"file_types": {
-		"html": ["*.html"],
-		"python": ["*.py"]
-	},
-	"base_keymap": "VSCode",
-	"ui_font_size": 15.8,
-	"buffer_font_size": 17.0,
+	"base_keymap": "Zed",
+	"ui_font_size": 13.0,
+	"buffer_font_size": 14.0,
 	"theme": {
-		"light": "Ayu Light",
+		"light": "One Light",
 		"mode": "dark",
-		"dark": "Ayu Dark"
+		"dark": "One Monokai Darker",
 	},
 
-	"gutter": {
-		"min_line_number_digits": 0,
-		"line_numbers": true,
-		"runnables": false, // Removes the "play" button space (for tests/main)
-		"folds": true, // Removes the arrow space for collapsing code
-		"breakpoints": false // Removes the red dot space for debugging
-	},
 	"diagnostics": {
 		"inline": {
-			"enabled": true
-		}
-	}
+			"enabled": true,
+		},
+	},
+	"show_wrap_guides": true,
+	"wrap_guides": [79],
 }
-

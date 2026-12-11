@@ -1,0 +1,7 @@
+require('config.options')
+-- require("config.statusline")
+require('config.keybinds')
+require('config.lazy')
+require('config.theme')
+require('config.format')
+-- require('custom.notes')

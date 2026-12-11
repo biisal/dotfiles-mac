@@ -36,6 +36,13 @@
 		"context": "Editor && VimControl && vim_mode == normal",
 		"bindings": {
 			"space d d": "diagnostics::Deploy",
+				"space space": "pane::AlternateFile",
+		},
+	},
+	{
+		"context": "GitPanel && ChangesList",
+		"bindings": {
+			"cmd-enter": "menu::SecondaryConfirm",
 		},
 	},
 	{
@@ -51,4 +58,3 @@
 		},
 	},
 ]
-

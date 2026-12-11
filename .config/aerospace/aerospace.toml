@@ -99,12 +99,12 @@ on-mode-changed = []
             current_id=$(osascript -e "get id of application (path to frontmost application as text)")
 
             # Define our target Bundle IDs
-            ANTIGRAVITY="com.google.antigravity-ide"
+            VSCODIUM="com.vscodium"
             ZED="dev.zed.Zed"
-            KITTY="net.kovidgoyal.kitty"
+            # KITTY="net.kovidgoyal.kitty"
+            KITTY="dev.herdr.app"
 
             # Check if the editors are actually running
-            antigravity_running=$(osascript -e "application id \"$ANTIGRAVITY\" is running" 2>/dev/null || echo "false")
             zed_running=$(osascript -e "application id \"$ZED\" is running" 2>/dev/null || echo "false")
 
             # LOGIC:
@@ -113,15 +113,15 @@ on-mode-changed = []
                 open -b "$KITTY"
             else
                 # 2. We ARE in Kitty, so decide which editor to open/focus
-                if [ "$antigravity_running" = "true" ]; then
-                    # Priority: Antigravity (if both are open, this wins)
-                    open -b "$ANTIGRAVITY"
-                elif [ "$zed_running" = "true" ]; then
-                    # Secondary: Zed
+                if [ "$zed_running" = "true" ]; then
+                    # Priority: Zed (if both are open, this wins)
                     open -b "$ZED"
+                # elif [ "$zed_running" = "true" ]; then
+                #     # Secondary: Zed
+                #     open -b "$ZED"
                 else
-                    # Fallback: Neither running? Launch Antigravity
-                    open -b "$ANTIGRAVITY"
+                    # Fallback: Zed not running? Launch VSCodium
+                    open -b "$VSCODIUM"
                 fi
             fi
         ' '''

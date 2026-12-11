@@ -1,0 +1,169 @@
+{
+  "editor.fontFamily": "JetBrainsMono Nerd Font",
+  "editor.fontSize": 14,
+  "editor.fontWeight": "500",
+  "vim.leader": "<space>",
+  "vim.useSystemClipboard": true,
+  "vim.normalModeKeyBindingsNonRecursive": [
+    {
+      "before": ["<leader>", "e"],
+      "commands": ["workbench.view.explorer"]
+    },
+    {
+      "before": [
+        "K"
+      ],
+      "commands": [
+        "editor.action.showHover"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "f",
+        "f"
+      ],
+      "commands": [
+        "workbench.action.quickOpen"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "d",
+        "d"
+      ],
+      "commands": [
+        "workbench.actions.view.problems"
+      ]
+    },
+    {
+      "before": [
+        "<C-c>"
+      ],
+      "commands": [
+        ":%y"
+      ]
+    },
+    {
+      "before": [
+        "g",
+        " "
+      ],
+      "commands": [
+        "git.openFile"
+      ]
+    },
+    {
+      "before": [
+        "g",
+        "/"
+      ],
+      "commands": [
+        "workbench.action.findInFiles"
+      ]
+    },
+    {
+      "before": [
+        "<leader>",
+        "<leader>"
+      ],
+      "commands": [
+        "workbench.action.quickOpenPreviousRecentlyUsedEditorInGroup",
+        "workbench.action.acceptSelectedQuickOpenItem"
+      ]
+    }
+  ],
+  "vim.visualModeKeyBindingsNonRecursive": [
+    {
+      "before": [
+        "="
+      ],
+      "commands": [
+        "editor.action.formatSelection"
+      ]
+    },
+    {
+      "before": [
+        "p"
+      ],
+      "after": [
+        "P"
+      ]
+    }
+  ],
+  "vim.handleKeys": {
+    "<C-h>": false,
+    "<C-l>": false
+  },
+  "workbench.editor.showIcons": false,
+  "explorer.compactFolders": true,
+  "explorer.autoReveal": true,
+  "workbench.tree.indent": 12,
+  "git.decorations.enabled": true,
+  "[jsonc]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "go.alternateTools": {
+    "gopls": "/Users/avisek/go/bin/gopls",
+    "golangci-lint": "/opt/homebrew/bin/golangci-lint"
+  },
+  "go.lintTool": "golangci-lint",
+  "go.lintOnSave": "package",
+  "go.lintFlags": [
+    "--max-issues-per-linter=0",
+    "--max-same-issues=0"
+  ],
+  "gopls": {
+    "formatting.gofumpt": true,
+    "completeUnimported": true,
+    "analyses": {
+      "unusedparams": true,
+      "useany": true,
+      "simplifyrange": true
+    },
+    "ui.codelenses": {
+      "generate": true,
+      "test": true,
+      "tidy": true
+    }
+  },
+  "[go]": {
+    "editor.defaultFormatter": "golang.go",
+    "editor.formatOnSave": true
+  },
+  "editor.renderLineHighlight": "none",
+  "terminal.integrated.fontFamily": "Iosevka Nerd Font Mono, JetBrainsMono Nerd Font, monospace",
+  "terminal.integrated.fontSize": 15,
+  "terminal.integrated.fontWeight": "500",
+  "editor.minimap.enabled": false,
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "extensions.ignoreRecommendations": true,
+  "workbench.editor.enablePreview": false,
+  "editor.cursorSurroundingLinesStyle": "all",
+  "editor.scrollbar.horizontal": "visible",
+  "workbench.startupEditor": "none",
+  "terminal.explorerKind": "both",
+  "editor.lineNumbers": "relative",
+  "go.toolsManagement.autoUpdate": true,
+  "workbench.iconTheme": "material-icon-theme",
+  "window.nativeTabs": true,
+  "window.customTitleBarVisibility": "never",
+  // options live in ~/.pg_format (shared with Zed)
+  "pgFormatter.pgFormatterPath": "/opt/homebrew/bin/pg_format",
+  "pgFormatter.configFile": "/Users/avisek/.pg_format",
+  "pgFormatter.keywordCase": "uppercase",
+  "pgFormatter.spaces": 2,
+  "pgFormatter.wrapLimit": 120,
+  "[sql]": {
+    "editor.defaultFormatter": "bradymholt.pgformatter"
+  },
+  "workbench.modernUIFrostedGlassOpacity": 50,
+  "terminal.integrated.enableImages": true,
+  "python.languageServer": "None",
+  "codeium.enableConfig": {
+    "*": true
+  },
+  "diffEditor.renderSideBySide": true,
+  "diffEditor.useInlineViewWhenSpaceIsLimited": false,
+}

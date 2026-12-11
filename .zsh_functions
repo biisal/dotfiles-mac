@@ -1,13 +1,13 @@
-ZDOTDIR="$HOME/.zsh"
+ZSH_PLUGIN_HOME="$HOME/.zsh"
 function zsh_add_file() {
-  [[ -f "$ZDOTDIR/$1" ]] && source "$ZDOTDIR/$1"
+  [[ -f "$ZSH_PLUGIN_HOME/$1" ]] && source "$ZSH_PLUGIN_HOME/$1"
 }
 
 function zsh_add_plugin() {
   local repo="$1"
   local plugin_name="${repo##*/}"
 
-  local plugin_dir="$ZDOTDIR/plugins/$plugin_name"
+  local plugin_dir="$ZSH_PLUGIN_HOME/plugins/$plugin_name"
 
   if [[ -d "$plugin_dir" ]]; then
     # zsh_add_file "plugins/$plugin_name/$plugin_name.plugin.zsh"
@@ -41,7 +41,9 @@ function y() {
 
 git_status() {
   git rev-parse --is-inside-work-tree &>/dev/null || return
+
   user=$(git config user.name)
-  branch=$(git rev-parse --abbrev-ref HEAD)
+  branch=$(git symbolic-ref --short HEAD 2>/dev/null || echo "no-branch")
+
   echo "($user | $branch)"
 }

@@ -11,6 +11,7 @@ export BUN_INSTALL="$HOME/.bun"
 # [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 
+export PATH="/Users/avisek/.local/bin:$PATH"
 
 # Shell integrations
 eval "$(zoxide init zsh)"
@@ -18,7 +19,10 @@ eval "$(zoxide init zsh)"
 export PATH=$PATH:$HOME/go/bin
 export MANPAGER="nvim +Man!"
 export EDITOR=nvim 
-export DOCKER_HOST=unix:///var/run/docker.sock
+export DOCKER_HOST=unix:///Users/avisek/.docker/run/docker.sock
+# psql output through less: raw colors, chop long rows, keep output in scrollback
+export PSQL_PAGER='less -SRFX'
+
 
 
 # zsh plugins
@@ -90,25 +94,22 @@ alias mdn=mdn_logic
 
 note_logic(){
 	cd ~/notes || return
-	nvim -c "set wrap linebreak" "$(date +%Y/%b-%d | tr 'A-Z' 'a-z').md"
+	nvim -c "set wrap linebreak" "$(date +%Y/%m-%d).md"
 	cd - > /dev/null
 }
+alias note=note_logic
 
 notes_logic() { 
 	cd ~/notes || return 
-	local count=$(ls -1 **/*.md | wc -l | tr -d ' ')
-	fileName=$(fzf --prompt="~/notes [$count]> " --border=rounded \
-		--margin=1,2 \
-		--no-sort \
-		--preview-window="right:60%:border-left" \
-		--preview="bat --color=always --style=numbers,changes --line-range :500 {}" < /dev/tty)
-		if [ -n "$fileName" ]; then
-		nvim $fileName
-		fi
-		cd - > /dev/null
+	nvim -c 'lua local f = 	function() 
+								require("fzf-lua").files({ previewer = false, 
+								fzf_opts = { ["--tac"] = true } }) 
+							end; 
+							vim.keymap.set("n", "<leader>ff", f, { desc = "Find files" }); 
+						f()'
+	cd - > /dev/null
 }
 alias notes=notes_logic
-alias note=note_logic
 
 
 
@@ -144,7 +145,7 @@ ds_logic() {
 
 obs() {
 	cd "$HOME/Documents/Obsidian Vault" || return
-	nvim -c "set wrap linebreak" -c "CodeiumDisable" -c "Telescope find_files"  
+	nvim -c "set wrap linebreak" -c "CodeiumDisable" -c "FzfLua files"  
 	cd - > /dev/null
 }
 
@@ -154,6 +155,8 @@ alias p="nvim ~/pending.md"
 alias q="~/.scripts/search-ai.sh"
 alias ls='ls --color=auto'
 alias cd=z
+alias ccp='CLAUDE_CONFIG_DIR=~/.claude-personal claude'
+
 
 
 export HOMEBREW_NO_AUTO_UPDATE=1
@@ -178,13 +181,14 @@ alias reload=relaod
 source "$HOME/.secrets.sh"
 
 # alias ip='echo "Local: $(ipconfig getifaddr $(route get default | grep interface | awk '\''{print $2}'\''))"; echo "Public: $(curl -s https://ifconfig.me)"'
-alias tunnel='cloudflared tunnel run enhancci'
+alias tunnel='cloudflared tunnel run dev'
 eval "$(ty generate-shell-completion zsh)"
 alias grb="git ls-remote --heads origin"
 
 # Tipp
 export PATH="/Users/avisek/.tipp/bin:$PATH"
 export PATH="/opt/homebrew/opt/postgresql@18/bin:$PATH"
+export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"
 
 # Godo
 export PATH="/Users/avisek/.godo/bin:$PATH"
@@ -192,12 +196,8 @@ export PATH="/Users/avisek/.godo/bin:$PATH"
 # cargo
 . $HOME/.cargo/env
 
-# pnpm
-export PNPM_HOME="/Users/avisek/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac;
+
+
 
 HISTFILE="$HOME/.zsh_history"
 HISTSIZE=5000
@@ -217,12 +217,11 @@ export PATH="/Users/avisek/.antigravity-ide/antigravity-ide/bin:$PATH"
 
 
 # Added by Antigravity CLI installer
-export PATH="/Users/avisek/.local/bin:$PATH"
 
 # Added by Antigravity IDE
 export PATH="/Users/avisek/.antigravity-ide/antigravity-ide/bin:$PATH"
 
-alias agy=agy-ide
+# alias agy=agy-ide
 
 
 
@@ -257,3 +256,30 @@ autoload -Uz compinit && compinit -i
 # proto
 export PROTO_HOME="$HOME/.proto";
 export PATH="$PROTO_HOME/shims:$PROTO_HOME/bin:$PATH";
+
+# bAI
+export PATH="/Users/avisek/.bai/bin:$PATH"
+
+# pnpm
+export PNPM_HOME="/Users/avisek/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME:$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
+
+# Added by Antigravity IDE
+export PATH="/Users/avisek/.antigravity-ide/antigravity-ide/bin:$PATH"
+
+# this will take port form ~/.secrets.sh
+alias gpt='codexpro stable --hostname gpt.codeltix.com --tunnel-name codexpro'
+
+# bit
+case ":$PATH:" in
+  *":/Users/avisek/bin:"*) ;;
+  *) export PATH="$PATH:/Users/avisek/bin" ;;
+esac
+# bit end
+
+# Generated for envman. Do not edit.
+[ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"

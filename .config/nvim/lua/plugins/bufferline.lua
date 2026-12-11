@@ -1,0 +1,111 @@
+-- local map = vim.keymap.set
+-- map("n", "<C-q>", function()
+-- 	local bufnr = vim.api.nvim_get_current_buf()
+-- 	vim.cmd("BufferLineCyclePrev")
+-- 	vim.cmd("bdelete " .. bufnr)
+-- end, { desc = "Close current buffer and go to previous" })
+-- map("n", "<Tab>", "<cmd>BufferLineCycleNext<CR>", { desc = "Next buffer" })
+-- map("n", "<S-Tab>", "<cmd>BufferLineCyclePrev<CR>", { desc = "Previous buffer" })
+-- return {
+-- 	{
+-- 		"akinsho/bufferline.nvim",
+-- 		version = "*",
+-- 		config = function()
+-- 			require("bufferline").setup({
+-- 				options = {
+-- 					themable = true,
+-- 					mode = "buffers",
+--
+-- 					separator_style = "padded_slant",
+-- 					show_tab_indicators = true,
+-- 					indicator = {
+-- 						style = 'underline',
+-- 					},
+-- 				},
+--
+-- 				highlights = {
+-- 					indicator_selected = {
+-- 						fg = "#7aa2f7", -- Bright Tokyo Night blue
+-- 						bg = "#1a1b26", -- Main background
+-- 						bold = true,    -- Making the indicator 'bold' can sometimes help it stand out
+-- 					},
+-- 				}
+-- 			})
+-- 		end
+-- 	}
+-- }
+
+
+return {
+	-- {
+	--   "akinsho/bufferline.nvim",
+	--   version = "*",
+	--   dependencies = { "nvim-tree/nvim-web-devicons" },
+	--   config = function()
+	--     -- Tokyo Night hex colors
+	--     local main_bg = "#1a1b26"   -- Main editor background
+	--     local faded_bg = "#24283D"  -- Faded "highlight" background
+	--     local text_fg = "#c0caf5"   -- Standard text foreground
+	--
+	--     require("bufferline").setup({
+	--       options = {
+	--         mode = "buffers", --
+	--         separator_style = "thin", -- Clean separators
+	--         always_show_bufferline = true,
+	--         show_buffer_close_icons = false,
+	--         show_close_icon = false,
+	--
+	--         indicator = {
+	--           style = 'icon', --
+	--         },
+	--       },
+	--       highlights = {
+	--         background = {
+	--           bg = main_bg,
+	--           fg = "#565f89", -- Dimmed text for inactive tabs
+	--           italic = false, --
+	--         },
+	--
+	--         -- 4. Selected: Slight faded background, same foreground
+	--         buffer_selected = {
+	--           bg = faded_bg,  -- The faded background
+	--           fg = text_fg,   -- Matches normal text color
+	--           italic = false, --
+	--           bold = false,   -- User requested "nothing" extra
+	--         },
+	--
+	--         -- 5. Blend separators into the backgrounds
+	--         separator = {
+	--           fg = main_bg,
+	--           bg = main_bg,
+	--         },
+	--         separator_selected = {
+	--           fg = faded_bg, -- Match the faded block
+	--           bg = main_bg,
+	--         },
+	--
+	--         -- 6. Cleanup active tab icons
+	--         modified_selected = {
+	--           bg = faded_bg,
+	--           fg = "#e0af68",
+	--         },
+	--         close_button_selected = {
+	--           bg = faded_bg,
+	--           fg = text_fg,
+	--         },
+	--       }
+	--     })
+	--
+	--     -- Keymaps
+	--     local map = vim.keymap.set
+	--     map("n", "<C-q>", function()
+	--       local bufnr = vim.api.nvim_get_current_buf()
+	--       vim.cmd("BufferLineCyclePrev")
+	--       vim.cmd("bdelete " .. bufnr)
+	--     end, { desc = "Close current buffer" })
+	--
+	--     map("n", "<Tab>", "<cmd>BufferLineCycleNext<CR>", { desc = "Next buffer" })
+	--     map("n", "<S-Tab>", "<cmd>BufferLineCyclePrev<CR>", { desc = "Previous buffer" })
+	--   end,
+	-- },
+}
